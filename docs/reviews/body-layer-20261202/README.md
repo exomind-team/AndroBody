@@ -31,6 +31,7 @@
 | [BLIND-READS.md](BLIND-READS.md) | 四个反例盲读：仅文档列名、仅有授权、已派发无回执、目标内容存在但归因不明。 |
 | [DECISION-LOG.md](DECISION-LOG.md) | P0 文档级并入 0.6 的决定、范围、验收、回滚、第一失败信号与重开条件。 |
 | [PEER-CONFIRM-20261202.md](PEER-CONFIRM-20261202.md) | 对端四项答复：阶段回执不要求逐阶段推送、P0 只交文档、四个反例判据被接受、验包分工确认；含接口判断净变化。 |
+| [REPOSITION-CANDIDATES.md](REPOSITION-CANDIDATES.md) | 六个定位范式、B 范式试点、声明式与 JavaScript 规则并行且不可偏废、最小身体 API、ACA 映射与路线。 |
 
 ## 一句话结论
 

@@ -50,6 +50,28 @@ Build a reviewable, read-only ledger of existing capabilities, permissions, rece
 
 See the [body-layer read-only review (2026-12-02)](reviews/body-layer-20261202/README.md) (Chinese-language working review).
 
+### 0.5 Rule layer: local condition reflexes and JavaScript rules (0.7.x design)
+
+**Positioning:** AndroBody is not an LLM Harness. It treats the phone as an ACA-style body substrate; the rule layer decides "when to act automatically" and the mind layer decides "why". The rule layer has **two parallel first-class runtimes**, designed in parallel with neither treated as secondary:
+
+- **Declarative rules**: the default form for most daily scenarios; events, conditions, actions, cooldowns, debounce, expiry, and stop conditions.
+- **JavaScript rules**: a **first-class citizen**; complex state machines, computation, multi-event correlation, and reusable modules. They share the same events, action intents, receipts, and authorization model as declarative rules; they are not a hidden "advanced mode" or a fallback for when declarative rules are insufficient.
+
+**First pilot (paradigm B):** synthetic notification event → rule → private workspace card. Start with documents and rehearsal; do not connect a real listener until the user approves a single-source, single-action P1 local pilot.
+
+**Invariants:**
+
+- Both rule kinds can only submit an **action intent**; the body interface still checks identity, permission, and resources before accepting it.
+- JavaScript rules only see the host-exported capability surface; they cannot obtain device handles, general file access, arbitrary network egress, other rules' state, or the ability to modify their own permissions.
+- Preview only produces "what would have happened"; it has no real dispatch path. Unknown side effects are never replayed automatically.
+- Rule version, runtime type, host-export version, match reason, action intent, and receipt remain correlated; bodies and secrets never enter ordinary logs.
+
+**Acceptance focus:** on the same synthetic event, declarative and JavaScript rules can be compared by match reason, proposed action, proven stage, and unknown effect; disabling a rule yields zero new dispatches; duplicate/revocation/restart do not produce a second card; stopping JavaScript does not imply that an already-dispatched action was undone.
+
+**Not in scope:** no runtime implementation, no JavaScript engine selection, no new Android permissions, no real notification source, no external transmission, and no cross-device work. Runtime choice is an adapter detail; the API contract binds none of QuickJS, J2V8, Rhino, WebView, Node.js, or PRoot.
+
+See [positioning candidates: body substrate, reflex layer, and rule runtimes](reviews/body-layer-20261202/REPOSITION-CANDIDATES.md) (Chinese-language working document).
+
 ### 1. Session resilience and core Harness operations
 
 Prevent longer tasks from dead-ending after interruption or an unknown device result. Preserve session identity across queueing, stop, resume, branch, rename, archive, deletion, and process recovery. Show running work, approval waits, and partial results. Stopping prevents later work where possible; it does not erase side effects that already occurred. Reconcile unresolved receipts before resuming and never replay them automatically.
