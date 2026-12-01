@@ -2,7 +2,7 @@
 
 **Language** · [简体中文](ROADMAP.md) · [English](ROADMAP.en.md)
 
-**Updated:** 2026-10-30. This document describes future work; it does not claim that planned behavior is implemented or accepted.
+**Updated:** 2026-12-02. This document describes future work; it does not claim that planned behavior is implemented or accepted.
 
 ## Invariant development principle
 
@@ -27,6 +27,26 @@ General tools are an extensible foundation. Specialized tools and UI add a clear
 - AndroidHarness is the primary reference for Harness workflow and phone/tablet adaptation. Zafiro is a secondary reference for streaming and session continuity. Adopt patterns that fit AndroBody's permission and evidence contracts; do not present unimplemented or unreleased experiments as available.
 
 ## Phased plan
+
+### 0. Read-only body shadow (0.6.x)
+
+Build a reviewable, read-only ledger of existing capabilities, permissions, receipts, and unknown states. This stage adds no tools, requests no Android permissions, and starts no continuous sampling.
+
+**Scope:**
+
+- Capability and permission matrix: subject, Android/system grant, user delegation, approval, gateway scope, foreground condition, revocation behavior, independent read-back, and freshness for each registered capability.
+- Receipt ledger: map the existing `Outcome`, `EvidenceKind`, and `CapabilityFeasibility` vocabulary to `accepted / dispatched / target-accepted / observed / failed / unknown`, and state each tool's actual completion boundary.
+- Four counterexample blind reads: documentation-only capability, grant-only, dispatched-without-receipt, and target-content-exists-without-write-attribution.
+- Gap analysis: existing / missing / requires a new interface. Interface proposals remain design-only and are not implemented in this stage.
+- Scope is limited to the 19 registered `am_*` tools and the existing receipt UI. UI-direct actions (workspace editor, recording buttons, SAF export) are listed separately and are not counted as covered by the receipt ledger.
+
+**Acceptance focus:** every capability has a source anchor, dependency, and strongest evidence-supported conclusion; a reviewer can distinguish "can try", "tried", and "observed what"; unrun checks are marked `NOT_RUN`; authorization is not presented as availability, dispatch as completion, or target content as this write's effect.
+
+**Not in scope:** no Kotlin changes, no new tools, no Android permission requests, no continuous sampling or foreground service, and no automatic real-model decisions. The receipt view is reviewed as-is; no new UI.
+
+**Rollback:** documentation only. Revert the commit; no runtime or data impact.
+
+See the [body-layer read-only review (2026-12-02)](reviews/body-layer-20261202/README.md) (Chinese-language working review).
 
 ### 1. Session resilience and core Harness operations
 
