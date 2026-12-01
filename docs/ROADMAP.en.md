@@ -46,6 +46,8 @@ Build a reviewable, read-only ledger of existing capabilities, permissions, rece
 
 **Rollback:** documentation only. Revert the commit; no runtime or data impact.
 
+**Peer confirmation (2026-12-02):** the peer accepts the P0 documentation scope and the four counterexample criteria; staged receipts need to be queryable by request, not pushed per stage; a later body-state view may be generated on demand. See the [peer confirmation record](reviews/body-layer-20261202/PEER-CONFIRM-20261202.md).
+
 See the [body-layer read-only review (2026-12-02)](reviews/body-layer-20261202/README.md) (Chinese-language working review).
 
 ### 1. Session resilience and core Harness operations

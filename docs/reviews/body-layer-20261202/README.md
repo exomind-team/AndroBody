@@ -30,6 +30,7 @@
 | [RECEIPT-LEDGER.md](RECEIPT-LEDGER.md) | 现有 `Outcome`/`EvidenceKind`/`CapabilityFeasibility` 到契约六词的映射、逐工具完成边界、持久化缺口与未知路径。 |
 | [BLIND-READS.md](BLIND-READS.md) | 四个反例盲读：仅文档列名、仅有授权、已派发无回执、目标内容存在但归因不明。 |
 | [DECISION-LOG.md](DECISION-LOG.md) | P0 文档级并入 0.6 的决定、范围、验收、回滚、第一失败信号与重开条件。 |
+| [PEER-CONFIRM-20261202.md](PEER-CONFIRM-20261202.md) | 对端四项答复：阶段回执不要求逐阶段推送、P0 只交文档、四个反例判据被接受、验包分工确认；含接口判断净变化。 |
 
 ## 一句话结论
 
